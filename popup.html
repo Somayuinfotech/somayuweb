@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Popup with JSON T&C</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body
+
+    .overlay {
+      display: none; 
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6); 
+      z-index: 999;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 350px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: left;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .popup h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .popup ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .popup button {
+      margin-top: 10px;
+      padding: 5px 15px;
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .popup button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <p>Please click on submit to join </p>
+  <button id="openPopup">Submit</button>
+
+  <div class="overlay"></div>
+  <div class="popup">
+    <h3>Welcome To Our Family</h3>
+    <ul id="tcList"></ul>
+    <button id="closePopup">Close</button>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+    
+      var popupData = {
+        "popup": {
+          "name": "Special Offer",
+          "TandC": [
+            "10% Instant Discount",
+            "Minimum Order Value - Rs. 1,999",
+            "Maximum Discount - Rs. 750",
+            "Applicable on Punjab National Bank Credit Cards"
+          ]
+        }
+      };
+
+      $("#openPopup").click(function () {
+       
+        $("#tcList").empty();
+
+        
+        popupData.popup.TandC.forEach(function(item) {
+          $("#tcList").append("<li>" + item + "</li>");
+        });
+
+        
+        $(".overlay, .popup").fadeIn();
+      });
+
+    
+      $("#closePopup, .overlay").click(function () {
+        $(".overlay, .popup").fadeOut();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Try Catch Example</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>Form Validation with Try...Catch</h2>
+
+    <label for="number">Enter a number:</label>
+    <input type="text" id="number" placeholder="Type a number">
+    <button id="processBtn">Process</button>
+
+    <p id="result"></p>
+
+    <script>
+        $(document).ready(function () {
+            $("#processBtn").on("click", function () {
+                try {
+                    let value = $("#number").val()
+
+                    // Throw error if input is empty
+                    if (!value) {
+                        throw new Error("Input cannot be empty");
+                    }
+
+                    let num = parseInt(value);
+
+                    // Throw error if not a number
+                    if (isNaN(num)) {
+                        throw new Error("Please enter a valid number");
+                    }
+
+                    // If no error → show result
+                    $("#result").text("Square of number: " + (num * num));
+
+                } catch (error) {
+                debugger
+                    // Handle error gracefully
+                    $("#result").text("⚠ Error: " + error.message);
+                } finally {
+                    console.log("Validation attempt finished");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
