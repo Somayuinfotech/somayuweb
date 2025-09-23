@@ -1,0 +1,72 @@
+# WordPress core (don't commit local config)
+wp-config.php
+wp-config-*.php
+
+# WordPress content - don't push uploads, cache, backups, upgrades
+wp-content/uploads/
+wp-content/cache/
+wp-content/backups/
+wp-content/upgrade/
+
+# Common vendor/build & OS/IDE files
+node_modules/
+vendor/
+.sass-cache/
+.cache/
+dist/
+build/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+
+# Composer / npm artifacts
+composer.lock
+package-lock.json
+# WordPress core (don't commit local config)
+wp-config.php
+wp-config-*.php
+
+# WordPress content - don't push uploads, cache, backups, upgrades
+wp-content/uploads/
+wp-content/cache/
+wp-content/backups/
+wp-content/upgrade/
+
+# Common vendor/build & OS/IDE files
+node_modules/
+vendor/
+.sass-cache/
+.cache/
+dist/
+build/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+
+# Composer / npm artifacts
+composer.lock
+package-lock.json
